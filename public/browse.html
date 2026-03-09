@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Event - Volunteer Calendar</title>
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2c6fad">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" defer src="js/pages/browse.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <h1>Volunteer &amp; RSVP</h1>
+    <nav id="main-nav" aria-label="Main navigation"></nav>
+  </header>
+
+  <main role="main" id="main-content">
+    <div id="app">
+      <div id="page-content">
+        <div class="panel">
+          <h2>Open Event</h2>
+          <p class="text-muted">Paste an event link to view and sign up. No account required for public events.</p>
+          <label for="event-url-input">Event URL:</label>
+          <input type="url" id="event-url-input" placeholder="https://example.com/username/vlntr/events/event-xxx.ttl">
+          <button class="btn" id="open-event-btn">Open Event</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared templates -->
+  <template id="tpl-dialog">
+    <dialog id="app-dialog" style="border:1px solid var(--border, #dee2e6);border-radius:8px;padding:1.5rem;max-width:420px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,0.15);font-family:inherit;">
+      <div id="dialog-content"></div>
+      <div id="dialog-actions" style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;"></div>
+    </dialog>
+  </template>
+
+  <template id="tpl-nav">
+    <a id="nav-events" href="dashboard.html" data-page="dashboard">My Events</a>
+    <a id="nav-calendar" href="calendar.html" data-page="calendar">Calendar</a>
+    <a id="nav-create" href="create.html" data-page="create">Create Event</a>
+    <a id="nav-browse" href="browse.html" data-page="browse">Open Event</a>
+    <button id="btn-logout" class="btn btn--outline" style="color:#fff;border-color:#fff;">Logout</button>
+  </template>
+
+  <footer role="contentinfo">
+    <p>Volunteer Calendar &mdash; Powered by Solid</p>
+  </footer>
+</body>
+</html>

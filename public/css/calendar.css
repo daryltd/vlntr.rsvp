@@ -1,0 +1,351 @@
+/* Volunteer Calendar - Calendar Styles */
+
+/* Calendar Container */
+.calendar {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* View Toggle */
+.calendar__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.calendar__nav {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.calendar__nav button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.calendar__nav button:hover {
+  background-color: var(--bg);
+}
+
+.calendar__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.calendar__view-toggle {
+  display: flex;
+  gap: 0;
+}
+
+.calendar__view-toggle button {
+  border: 1px solid var(--border);
+  background-color: var(--bg-white);
+  padding: 0.375rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.calendar__view-toggle button:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.calendar__view-toggle button:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.calendar__view-toggle button.active {
+  background-color: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Month View - CSS Grid */
+.calendar-month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-month__header {
+  display: contents;
+}
+
+.calendar-month__day-name {
+  padding: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-light);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+/* Calendar Cells */
+.calendar-cell {
+  min-height: 100px;
+  padding: 0.25rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.calendar-cell:nth-child(7n) {
+  border-right: none;
+}
+
+.calendar-cell__date {
+  display: inline-block;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-light);
+  border-radius: 50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.calendar-cell--today .calendar-cell__date {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.calendar-cell--other-month {
+  background-color: var(--bg);
+}
+
+.calendar-cell--other-month .calendar-cell__date {
+  color: #ccc;
+}
+
+.calendar-cell--has-events .calendar-cell__date {
+  font-weight: 700;
+}
+
+.calendar-cell__events {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 0.25rem;
+}
+
+/* Event Indicators */
+.event-indicator {
+  display: block;
+  padding: 1px 4px;
+  font-size: 0.7rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+  cursor: pointer;
+}
+
+.event--shift {
+  background-color: var(--shift-color);
+}
+
+.event--donation {
+  background-color: var(--donation-color);
+}
+
+.event--rsvp {
+  background-color: var(--rsvp-color);
+}
+
+.event--mixed {
+  background: linear-gradient(135deg, var(--shift-color), var(--rsvp-color));
+}
+
+.event-indicator:not(.event--shift):not(.event--donation):not(.event--rsvp):not(.event--mixed) {
+  background-color: var(--primary, #2c6fad);
+}
+
+/* Week View */
+.calendar-week {
+  display: grid;
+  grid-template-columns: 60px repeat(7, 1fr);
+  border-top: 1px solid var(--border);
+}
+
+.calendar-week__time {
+  padding: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-align: right;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  min-height: 48px;
+}
+
+.calendar-week__slot {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  min-height: 48px;
+  position: relative;
+  padding: 2px;
+}
+
+.calendar-week__slot:last-child {
+  border-right: none;
+}
+
+.calendar-week__header {
+  display: contents;
+}
+
+.calendar-week__day-header {
+  padding: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.calendar-week__day-header:last-child {
+  border-right: none;
+}
+
+.calendar-week__corner {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+/* Day View */
+.calendar-day {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  border-top: 1px solid var(--border);
+}
+
+.calendar-day__time {
+  padding: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-align: right;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  min-height: 48px;
+}
+
+.calendar-day__slot {
+  border-bottom: 1px solid var(--border);
+  min-height: 48px;
+  position: relative;
+  padding: 2px;
+}
+
+/* Event Cards */
+.event-card {
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.event-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.event-card--shift {
+  background-color: var(--shift-color);
+}
+
+.event-card--donation {
+  background-color: var(--donation-color);
+}
+
+.event-card--rsvp {
+  background-color: var(--rsvp-color);
+}
+
+.event-card--mixed {
+  background: linear-gradient(135deg, var(--shift-color), var(--rsvp-color));
+}
+
+.event-card:not(.event-card--shift):not(.event-card--donation):not(.event-card--rsvp):not(.event-card--mixed) {
+  background-color: var(--primary, #2c6fad);
+}
+
+.event-card__title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.event-card__time {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.event-card__meta {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  margin-top: 0.25rem;
+}
+
+/* Responsive Calendar */
+@media (max-width: 768px) {
+  .calendar-month {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .calendar-cell {
+    min-height: 60px;
+    padding: 2px;
+  }
+
+  .calendar-cell__date {
+    font-size: 0.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .event-indicator {
+    font-size: 0;
+    height: 4px;
+    padding: 0;
+    border-radius: 2px;
+  }
+
+  .calendar-week {
+    grid-template-columns: 40px repeat(7, 1fr);
+  }
+
+  .calendar__controls {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Stack week/day view on very small screens */
+  .calendar-week {
+    grid-template-columns: 40px 1fr;
+  }
+
+  .calendar-week__day-header {
+    display: none;
+  }
+
+  .calendar-day__time {
+    font-size: 0.625rem;
+  }
+}

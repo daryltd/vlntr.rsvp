@@ -1,0 +1,21 @@
+name: CI - Volunteer Calendar
+
+on:
+  push:
+    branches: [main]
+    paths: ['volunteer-calendar/**']
+  pull_request:
+    branches: [main]
+    paths: ['volunteer-calendar/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v1
+        with:
+          deno-version: v2.x
+      - name: Run tests
+        working-directory: volunteer-calendar
+        run: deno task test

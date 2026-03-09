@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar - Volunteer Calendar</title>
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2c6fad">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <script type="module" defer src="js/pages/calendar.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <h1>Volunteer &amp; RSVP</h1>
+    <nav id="main-nav" aria-label="Main navigation"></nav>
+  </header>
+
+  <main role="main" id="main-content">
+    <div id="app">
+      <div id="page-content">
+        <p class="text-muted">Loading calendar...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <p>Volunteer Calendar &mdash; Powered by Solid</p>
+  </footer>
+
+  <!-- Shared templates -->
+  <template id="tpl-dialog">
+    <dialog id="app-dialog" style="border:1px solid var(--border, #dee2e6);border-radius:8px;padding:1.5rem;max-width:420px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,0.15);font-family:inherit;">
+      <div id="dialog-content"></div>
+      <div id="dialog-actions" style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;"></div>
+    </dialog>
+  </template>
+
+  <template id="tpl-nav">
+    <a id="nav-events" href="dashboard.html" data-page="dashboard">My Events</a>
+    <a id="nav-calendar" href="calendar.html" data-page="calendar">Calendar</a>
+    <a id="nav-create" href="create.html" data-page="create">Create Event</a>
+    <a id="nav-browse" href="browse.html" data-page="browse">Open Event</a>
+    <button id="btn-logout" class="btn btn--outline" style="color:#fff;border-color:#fff;">Logout</button>
+  </template>
+
+  <!-- Calendar-specific templates -->
+  <template id="tpl-calendar-controls">
+    <div class="calendar__controls">
+      <div class="calendar__nav">
+        <button class="calendar__prev">&#x2039;</button>
+        <span class="calendar__title"></span>
+        <button class="calendar__next">&#x203a;</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-month-cell">
+    <div class="calendar-cell">
+      <span class="calendar-cell__date"></span>
+      <div class="calendar-cell__events"></div>
+    </div>
+  </template>
+
+  <template id="tpl-event-indicator">
+    <span class="event-indicator"></span>
+  </template>
+
+  <template id="tpl-week-event-card">
+    <div class="event-card">
+      <div class="event-card__title"></div>
+      <div class="event-card__time"></div>
+      <div class="event-card__meta"></div>
+    </div>
+  </template>
+
+  <template id="tpl-day-header">
+    <div class="calendar-week__day-header"></div>
+  </template>
+</body>
+</html>

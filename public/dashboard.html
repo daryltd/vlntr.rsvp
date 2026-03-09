@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Events - Volunteer Calendar</title>
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2c6fad">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" defer src="js/pages/dashboard.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <h1>Volunteer &amp; RSVP</h1>
+    <nav id="main-nav" aria-label="Main navigation"></nav>
+  </header>
+
+  <main role="main" id="main-content">
+    <div id="app">
+      <div id="dashboard-content">
+        <p class="text-muted">Loading events...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Templates for dashboard/event-list rendering -->
+
+  <template id="tpl-offline-banner">
+    <div class="panel text-muted" style="text-align:center;font-size:0.85rem;padding:0.5rem;" data-slot="banner">
+      You are offline. Showing cached data.
+    </div>
+  </template>
+
+  <template id="tpl-event-list-header">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <h2 data-slot="heading">My Events</h2>
+      <div style="display:flex;gap:0.5rem;">
+        <button class="btn btn--outline" data-slot="refresh-btn" style="font-size:0.8rem;">&#x21bb; Refresh</button>
+        <button class="btn" data-slot="create-btn">+ Create Event</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-event-list-empty">
+    <p class="text-muted text-center panel" data-slot="empty-msg">No events yet. Create your first volunteer event!</p>
+  </template>
+
+  <template id="tpl-event-card">
+    <div class="panel" style="cursor:pointer;">
+      <h3 data-slot="title"></h3>
+      <p class="text-muted" data-slot="meta"></p>
+      <p class="text-muted" style="font-size:0.8rem;margin:0;" data-slot="organizer"></p>
+      <p style="font-size:0.875rem;" data-slot="slot-summary"></p>
+      <div style="display:flex;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap;" data-slot="actions">
+        <button class="btn" data-slot="view-btn" style="font-size:0.8rem;padding:0.25rem 0.75rem;">View</button>
+        <button class="btn btn--outline" data-slot="edit-btn" style="font-size:0.8rem;padding:0.25rem 0.75rem;">Edit</button>
+        <button class="btn" data-slot="share-btn" style="font-size:0.8rem;padding:0.25rem 0.75rem;background-color:var(--success);">Share</button>
+        <button class="btn btn--error" data-slot="delete-btn" style="font-size:0.8rem;padding:0.25rem 0.75rem;">Delete</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-signed-up-badge">
+    <span style="font-size:0.7rem;background:var(--primary,#2c6fad);color:#fff;padding:0.1rem 0.4rem;border-radius:3px;vertical-align:middle;">Signed Up</span>
+  </template>
+
+  <template id="tpl-update-signup-btn">
+    <button class="btn btn--outline" data-slot="update-signup-btn" style="font-size:0.8rem;padding:0.25rem 0.75rem;">Update Sign-Up</button>
+  </template>
+
+  <!-- Shared templates -->
+  <template id="tpl-dialog">
+    <dialog id="app-dialog" style="border:1px solid var(--border, #dee2e6);border-radius:8px;padding:1.5rem;max-width:420px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,0.15);font-family:inherit;">
+      <div id="dialog-content"></div>
+      <div id="dialog-actions" style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;"></div>
+    </dialog>
+  </template>
+
+  <template id="tpl-nav">
+    <a id="nav-events" href="dashboard.html" data-page="dashboard">My Events</a>
+    <a id="nav-calendar" href="calendar.html" data-page="calendar">Calendar</a>
+    <a id="nav-create" href="create.html" data-page="create">Create Event</a>
+    <a id="nav-browse" href="browse.html" data-page="browse">Open Event</a>
+    <button id="btn-logout" class="btn btn--outline" style="color:#fff;border-color:#fff;">Logout</button>
+  </template>
+
+  <footer role="contentinfo">
+    <p>Volunteer Calendar &mdash; Powered by Solid</p>
+  </footer>
+</body>
+</html>

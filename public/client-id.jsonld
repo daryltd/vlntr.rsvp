@@ -1,0 +1,16 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/solid/oidc-context.jsonld"
+  ],
+  "client_name": "Volunteer.RSVP",
+  "default_max_age": 3600,
+  "grant_types": [
+    "authorization_code"
+  ],
+  "require_auth_time": true,
+  "response_types": [
+    "code"
+  ],
+  "scope": "openid profile webid",
+  "token_endpoint_auth_method": "none"
+}

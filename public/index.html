@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Calendar - Solid Volunteer Coordination</title>
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2c6fad">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" defer src="js/pages/login.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <h1>Volunteer &amp; RSVP</h1>
+    <nav id="main-nav" aria-label="Main navigation"></nav>
+  </header>
+
+  <main role="main" id="main-content">
+    <div id="app">
+      <p id="login-loading" class="text-muted text-center">Signing in...</p>
+      <section id="login-section" class="panel hidden">
+        <h2>Log In with Solid</h2>
+        <p>Enter your Solid identity provider to get started.</p>
+        <form id="login-form" aria-label="Login form">
+          <label for="idp-input">Identity Provider URL:</label>
+          <input type="url" id="idp-input" placeholder="https://solidcommunity.net" required>
+          <button type="submit" class="btn">Log In</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <p>Volunteer Calendar &mdash; Powered by Solid</p>
+  </footer>
+
+  <!-- Shared templates -->
+  <template id="tpl-dialog">
+    <dialog id="app-dialog" style="border:1px solid var(--border, #dee2e6);border-radius:8px;padding:1.5rem;max-width:420px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,0.15);font-family:inherit;">
+      <div id="dialog-content"></div>
+      <div id="dialog-actions" style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;"></div>
+    </dialog>
+  </template>
+
+  <template id="tpl-fedcm-btn">
+    <button type="button" class="btn" style="margin-left:0.5rem;" title="Sign in instantly if you're already logged in to your Identity Provider">Quick Sign In (FedCM)</button>
+  </template>
+</body>
+</html>

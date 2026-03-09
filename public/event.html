@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Detail - Volunteer Calendar</title>
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2c6fad">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" defer src="js/pages/event-detail.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <h1>Volunteer &amp; RSVP</h1>
+    <nav id="main-nav" aria-label="Main navigation"></nav>
+  </header>
+
+  <main role="main" id="main-content">
+    <div id="app">
+      <div id="page-content">
+        <p class="text-muted">Loading event...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <p>Volunteer Calendar &mdash; Powered by Solid</p>
+  </footer>
+
+  <!-- Templates for event detail view -->
+
+  <template id="tpl-detail-topbar">
+    <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;">
+      <button class="btn btn--outline" data-ref="backBtn">&#8592; Back</button>
+      <button class="btn btn--outline" data-ref="refreshBtn" style="font-size:0.8rem;">&#8635; Refresh</button>
+    </div>
+  </template>
+
+  <template id="tpl-detail-header">
+    <div class="panel">
+      <h2 data-ref="name"></h2>
+      <p data-ref="description"></p>
+      <p class="text-muted" data-ref="meta">
+        <span data-ref="dateText"></span>
+        <br data-ref="locationBr">
+        <span data-ref="locationText"></span>
+      </p>
+      <p class="text-muted" style="font-size:0.8rem;margin:0.25rem 0 0;" data-ref="organizer"></p>
+    </div>
+  </template>
+
+  <template id="tpl-detail-no-slots">
+    <p class="text-muted panel">No volunteer slots defined for this event.</p>
+  </template>
+
+  <template id="tpl-slot-card">
+    <div class="panel">
+      <strong data-ref="title"></strong>
+      <p class="text-muted" data-ref="timeRange"></p>
+      <p data-ref="status"></p>
+      <div data-ref="volunteerContainer"></div>
+    </div>
+  </template>
+
+  <template id="tpl-volunteer-item">
+    <li style="padding:0.375rem 0.5rem;margin:0.125rem 0;background:var(--bg,#f8f9fa);border-radius:4px;font-size:0.875rem;display:flex;align-items:flex-start;gap:0.5rem;">
+      <div data-ref="info" style="flex:1;">
+        <strong data-ref="nameText"></strong>
+        <a data-ref="emailLink" style="color:var(--text-light,#666);"></a>
+        <a data-ref="profileLink" style="font-weight:600;" target="_blank" rel="noopener"></a>
+        <span data-ref="fallbackText"></span>
+        <span data-ref="qtyBadge" style="margin-left:0.5rem;background:var(--primary,#2c6fad);color:#fff;padding:0.05rem 0.4rem;border-radius:3px;font-size:0.75rem;"></span>
+        <p data-ref="details" style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--text-light,#666);font-style:italic;"></p>
+        <p data-ref="guestOf" style="margin:0.2rem 0 0;font-size:0.75rem;color:var(--text-light,#666);"></p>
+      </div>
+      <button data-ref="removeBtn" class="btn btn--error" title="Remove this sign-up" style="padding:0 0.4rem;font-size:1rem;line-height:1.2;flex-shrink:0;">&#215;</button>
+    </li>
+  </template>
+
+  <template id="tpl-clear-signups">
+    <div style="margin-top:1rem;padding-top:0.5rem;border-top:1px solid var(--border,#dee2e6);">
+      <button data-ref="clearBtn" class="btn btn--error" style="font-size:0.8rem;">Clear All Sign-Ups</button>
+    </div>
+  </template>
+
+  <template id="tpl-detail-actions">
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem;">
+      <button data-ref="shareBtn" class="btn">Share Event</button>
+      <span data-ref="exportSlot"></span>
+    </div>
+  </template>
+
+  <template id="tpl-your-signup-label">
+    <p style="font-size:0.8rem;color:var(--text-light,#666);margin:0.5rem 0 0.25rem;">Your sign-up:</p>
+  </template>
+
+  <!-- Shared templates -->
+  <template id="tpl-dialog">
+    <dialog id="app-dialog" style="border:1px solid var(--border, #dee2e6);border-radius:8px;padding:1.5rem;max-width:420px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,0.15);font-family:inherit;">
+      <div id="dialog-content"></div>
+      <div id="dialog-actions" style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;"></div>
+    </dialog>
+  </template>
+
+  <template id="tpl-nav">
+    <a id="nav-events" href="dashboard.html" data-page="dashboard">My Events</a>
+    <a id="nav-calendar" href="calendar.html" data-page="calendar">Calendar</a>
+    <a id="nav-create" href="create.html" data-page="create">Create Event</a>
+    <a id="nav-browse" href="browse.html" data-page="browse">Open Event</a>
+    <button id="btn-logout" class="btn btn--outline" style="color:#fff;border-color:#fff;">Logout</button>
+  </template>
+
+</body>
+</html>

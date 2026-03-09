@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Event - Volunteer Calendar</title>
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2c6fad">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" defer src="js/pages/create.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <h1>Volunteer &amp; RSVP</h1>
+    <nav id="main-nav" aria-label="Main navigation"></nav>
+  </header>
+
+  <main role="main" id="main-content">
+    <div id="app">
+      <div id="page-content">
+
+        <h2>Create Volunteer Event</h2>
+
+        <form id="event-form">
+          <div class="panel">
+            <h3>Event Details</h3>
+            <label for="event-name">Event Name *</label>
+            <input type="text" id="event-name" required>
+
+            <label for="event-start-date">Date *</label>
+            <input type="date" id="event-start-date" required>
+
+            <div id="time-options" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;"></div>
+            <div id="time-fields"></div>
+
+            <label for="event-location">Location</label>
+            <input type="text" id="event-location">
+
+            <label for="event-description">Description</label>
+            <textarea id="event-description" rows="3"></textarea>
+          </div>
+
+          <div class="panel">
+            <h3>Volunteer Slots</h3>
+            <div id="slots-container"></div>
+            <div style="display:flex;gap:0.5rem;margin-top:1rem;">
+              <button type="button" class="btn" id="add-shift-btn" style="background-color:var(--shift-color)">+ Time Shift</button>
+              <button type="button" class="btn" id="add-item-btn" style="background-color:var(--donation-color)">+ Item Request</button>
+              <button type="button" class="btn" id="add-rsvp-btn" style="background-color:var(--rsvp-color)">+ RSVP Attendance</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Sharing</h3>
+            <label><input type="radio" name="sharing" value="public" checked> Public (anyone can view and sign up)</label><br>
+            <label><input type="radio" name="sharing" value="private"> Private (only you)</label><br>
+            <label><input type="radio" name="sharing" value="shared"> Share with specific people</label>
+            <div id="shared-webids-container" class="hidden" style="margin-top:0.5rem;">
+              <label for="shared-webids">WebIDs (one per line):</label>
+              <textarea id="shared-webids" rows="3" placeholder="https://bob.example/profile/card#me"></textarea>
+            </div>
+            <div style="margin-top:1rem;">
+              <label for="event-access-code">Access Code (optional):</label>
+              <input type="text" id="event-access-code" placeholder="Leave empty for no code">
+              <p class="text-muted" style="font-size:0.8rem;margin-top:-0.5rem;">If set, visitors must enter this code to view the event.</p>
+            </div>
+          </div>
+
+          <div class="panel" id="organizer-panel">
+            <h3>Organizer Info</h3>
+            <p class="text-muted" style="font-size:0.8rem;margin-top:-0.25rem;">Shown on the event so volunteers know who is organizing.</p>
+
+            <div id="org-name-row" style="margin:0.5rem 0;">
+              <span id="org-name-display"></span>
+              <label id="org-name-show" style="font-size:0.85rem;display:inline-flex;align-items:center;gap:0.4rem;margin-left:0.75rem;cursor:pointer;">
+                <input type="checkbox" id="show-org-name" checked> Show on event
+              </label>
+              <button type="button" class="btn btn--outline hidden" id="org-name-add-btn" style="font-size:0.75rem;padding:0.2rem 0.5rem;">+ Add name</button>
+              <div id="org-name-input-row" class="hidden" style="margin-top:0.25rem;display:flex;gap:0.5rem;align-items:center;">
+                <input type="text" id="org-name-input" placeholder="Your full name" style="margin:0;flex:1;">
+                <label style="font-size:0.8rem;display:flex;align-items:center;gap:0.3rem;white-space:nowrap;cursor:pointer;">
+                  <input type="checkbox" id="save-org-name"> Save to profile
+                </label>
+              </div>
+            </div>
+
+            <div id="org-email-row" style="margin:0.5rem 0;">
+              <span id="org-email-display"></span>
+              <label id="org-email-show" style="font-size:0.85rem;display:inline-flex;align-items:center;gap:0.4rem;margin-left:0.75rem;cursor:pointer;">
+                <input type="checkbox" id="show-org-email"> Show on event
+              </label>
+              <button type="button" class="btn btn--outline hidden" id="org-email-add-btn" style="font-size:0.75rem;padding:0.2rem 0.5rem;">+ Add email</button>
+              <div id="org-email-input-row" class="hidden" style="margin-top:0.25rem;display:flex;gap:0.5rem;align-items:center;">
+                <input type="email" id="org-email-input" placeholder="your@email.com" style="margin:0;flex:1;">
+                <label style="font-size:0.8rem;display:flex;align-items:center;gap:0.3rem;white-space:nowrap;cursor:pointer;">
+                  <input type="checkbox" id="save-org-email"> Save to profile
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Completion Message</h3>
+            <p class="text-muted" style="font-size:0.8rem;margin-top:-0.25rem;">Shown to volunteers after they sign up.</p>
+            <label for="event-completion">Message or URL (optional):</label>
+            <textarea id="event-completion" rows="3" placeholder="Thank you for volunteering!"></textarea>
+          </div>
+
+          <div id="form-errors" class="text-error hidden"></div>
+          <div style="display:flex;gap:1rem;margin-top:1rem;">
+            <button type="submit" class="btn">Create Event</button>
+            <button type="button" class="btn btn--outline" id="cancel-btn">Cancel</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Template: Time Shift slot -->
+  <template id="tpl-shift-slot">
+    <div class="slot-entry panel" data-slot-type="shift">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+        <strong style="color:var(--shift-color)">Time Shift</strong>
+        <button type="button" class="btn btn--error remove-slot-btn" style="padding:0.25rem 0.5rem;font-size:0.8rem;">Remove</button>
+      </div>
+      <label>Name *</label>
+      <input type="text" class="slot-name" required placeholder="e.g., Morning Setup">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+        <div><label style="font-size:0.8rem;margin:0;">Date</label>
+        <input type="date" class="slot-date" style="margin:0;"></div>
+        <div><label style="font-size:0.8rem;margin:0;">Start Time</label>
+        <input type="time" class="slot-start-time" value="09:00" style="margin:0;"></div>
+      </div>
+      <div class="shift-time-options" style="display:flex;gap:0.5rem;margin:0.25rem 0 0.5rem;"></div>
+      <div class="shift-extra-fields"></div>
+      <label style="font-size:0.8rem;margin:0;">Capacity *</label>
+      <input type="number" class="slot-capacity" min="1" value="5" required style="width:80px;">
+    </div>
+  </template>
+
+  <!-- Template: Item Request slot -->
+  <template id="tpl-item-slot">
+    <div class="slot-entry panel" data-slot-type="item">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+        <strong style="color:var(--donation-color)">Item Request</strong>
+        <button type="button" class="btn btn--error remove-slot-btn" style="padding:0.25rem 0.5rem;font-size:0.8rem;">Remove</button>
+      </div>
+      <label>Name *</label>
+      <input type="text" class="slot-name" required placeholder="e.g., Folding Tables">
+      <label>Quantity Needed *</label>
+      <input type="number" class="slot-quantity" min="1" value="1" required style="width:80px;">
+    </div>
+  </template>
+
+  <!-- Template: RSVP Attendance slot -->
+  <template id="tpl-rsvp-slot">
+    <div class="slot-entry panel" data-slot-type="rsvp">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+        <strong style="color:var(--rsvp-color)">RSVP Attendance</strong>
+        <button type="button" class="btn btn--error remove-slot-btn" style="padding:0.25rem 0.5rem;font-size:0.8rem;">Remove</button>
+      </div>
+      <label>Name *</label>
+      <input type="text" class="slot-name" required placeholder="e.g., General Attendance">
+      <label>Capacity *</label>
+      <input type="number" class="slot-capacity" min="1" value="50" required style="width:80px;">
+    </div>
+  </template>
+
+  <!-- Shared templates -->
+  <template id="tpl-dialog">
+    <dialog id="app-dialog" style="border:1px solid var(--border, #dee2e6);border-radius:8px;padding:1.5rem;max-width:420px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,0.15);font-family:inherit;">
+      <div id="dialog-content"></div>
+      <div id="dialog-actions" style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;"></div>
+    </dialog>
+  </template>
+
+  <template id="tpl-nav">
+    <a id="nav-events" href="dashboard.html" data-page="dashboard">My Events</a>
+    <a id="nav-calendar" href="calendar.html" data-page="calendar">Calendar</a>
+    <a id="nav-create" href="create.html" data-page="create">Create Event</a>
+    <a id="nav-browse" href="browse.html" data-page="browse">Open Event</a>
+    <button id="btn-logout" class="btn btn--outline" style="color:#fff;border-color:#fff;">Logout</button>
+  </template>
+
+  <footer role="contentinfo">
+    <p>Volunteer Calendar &mdash; Powered by Solid</p>
+  </footer>
+</body>
+</html>
